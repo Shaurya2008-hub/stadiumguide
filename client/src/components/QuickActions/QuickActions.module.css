@@ -1,0 +1,153 @@
+/* QuickActions.module.css */
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.sectionLabel {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+/* ── Action button base ──────────────────────────────────────────────────── */
+.actionBtn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  text-align: left;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  box-shadow: var(--shadow-card);
+}
+
+.actionBtn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.actionBtn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.actionBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.actionBtn:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ── Emoji ───────────────────────────────────────────────────────────────── */
+.actionEmoji {
+  font-size: 1.6rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* ── Content ─────────────────────────────────────────────────────────────── */
+.actionContent {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.actionLabel {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.2;
+}
+
+.actionDesc {
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+  line-height: 1.3;
+}
+
+/* ── Variant: danger (emergency) ─────────────────────────────────────────── */
+.danger {
+  border-color: rgba(239, 68, 68, 0.35);
+  background: rgba(239, 68, 68, 0.06);
+}
+
+.danger:hover:not(:disabled) {
+  border-color: var(--color-danger);
+  background: rgba(239, 68, 68, 0.12);
+  box-shadow: 0 4px 20px rgba(239, 68, 68, 0.2);
+}
+
+.danger .actionLabel {
+  color: var(--color-danger);
+}
+
+/* ── Variant: primary (restroom) ─────────────────────────────────────────── */
+.primary {
+  border-color: rgba(26, 71, 42, 0.4);
+  background: rgba(26, 71, 42, 0.07);
+}
+
+.primary:hover:not(:disabled) {
+  border-color: var(--color-primary-light);
+  background: rgba(26, 71, 42, 0.15);
+  box-shadow: var(--shadow-green);
+}
+
+.primary .actionLabel {
+  color: var(--color-success);
+}
+
+/* ── Variant: accent (food) ──────────────────────────────────────────────── */
+.accent {
+  border-color: rgba(201, 162, 39, 0.35);
+  background: rgba(201, 162, 39, 0.06);
+}
+
+.accent:hover:not(:disabled) {
+  border-color: var(--color-accent);
+  background: rgba(201, 162, 39, 0.12);
+  box-shadow: var(--shadow-glow);
+}
+
+.accent .actionLabel {
+  color: var(--color-accent);
+}
+
+/* ── Variant: warning (first aid) ────────────────────────────────────────── */
+.warning {
+  border-color: rgba(245, 158, 11, 0.35);
+  background: rgba(245, 158, 11, 0.06);
+}
+
+.warning:hover:not(:disabled) {
+  border-color: var(--color-warning);
+  background: rgba(245, 158, 11, 0.12);
+  box-shadow: 0 4px 20px rgba(245, 158, 11, 0.2);
+}
+
+.warning .actionLabel {
+  color: var(--color-warning);
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

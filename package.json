@@ -1,0 +1,17 @@
+{
+  "name": "stadiumguide",
+  "version": "1.0.0",
+  "private": true,
+  "description": "StadiumGuide AI — FIFA World Cup 2026 Fan Companion",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "client": "cd client && npm run dev",
+    "server": "cd server && node index.js",
+    "build": "cd client && npm run build",
+    "test": "cd client && npm test",
+    "start": "node server/index.js"
+  },
+  "devDependencies": {
+    "concurrently": "^8.0.0"
+  }
+}

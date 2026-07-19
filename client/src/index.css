@@ -1,0 +1,236 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   StadiumGuide AI — Global CSS
+   Design tokens, resets, typography, high-visibility mode
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Design Tokens ────────────────────────────────────────────────────────── */
+:root {
+  /* Colours */
+  --color-primary:      #1a472a;
+  --color-primary-light:#2d6a42;
+  --color-accent:       #c9a227;
+  --color-accent-light: #e8bb44;
+  --color-bg:           #0a0a0a;
+  --color-surface:      #1a1a1a;
+  --color-surface-2:    #2a2a2a;
+  --color-surface-3:    #333333;
+  --color-text:         #f0f0f0;
+  --color-text-muted:   #888888;
+  --color-success:      #22c55e;
+  --color-warning:      #f59e0b;
+  --color-danger:       #ef4444;
+  --color-border:       #333333;
+
+  /* Border radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  /* Shadows */
+  --shadow-card:   0 4px 24px rgba(0, 0, 0, 0.4);
+  --shadow-hover:  0 8px 40px rgba(0, 0, 0, 0.6);
+  --shadow-glow:   0 0 20px rgba(201, 162, 39, 0.15);
+  --shadow-green:  0 0 20px rgba(26, 71, 42, 0.4);
+
+  /* Typography */
+  --font-primary: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Transitions */
+  --transition-fast:   150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow:   400ms ease;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Z-index layers */
+  --z-header: 100;
+  --z-modal:  200;
+  --z-toast:  300;
+}
+
+/* ── High-Visibility Mode ──────────────────────────────────────────────────── */
+body.high-visibility {
+  --color-bg:         #000000;
+  --color-surface:    #111111;
+  --color-surface-2:  #1c1c1c;
+  --color-text:       #ffffff;
+  --color-text-muted: #cccccc;
+  --color-accent:     #ffd700;
+  --color-border:     #666666;
+  --color-primary:    #2a6a40;
+  font-size: 18px !important;
+}
+
+body.high-visibility * {
+  letter-spacing: 0.02em;
+}
+
+body.high-visibility button,
+body.high-visibility select,
+body.high-visibility input,
+body.high-visibility textarea {
+  font-size: 1.05em !important;
+  border-width: 2px !important;
+}
+
+/* ── Resets & Base ─────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-primary);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color var(--transition-normal),
+              color var(--transition-normal);
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Typography ─────────────────────────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); }
+h2 { font-size: clamp(1.3rem, 3vw, 1.8rem); }
+h3 { font-size: clamp(1.1rem, 2.5vw, 1.4rem); }
+
+p {
+  line-height: 1.7;
+  color: var(--color-text);
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover { color: var(--color-accent-light); }
+
+/* ── Form elements base ─────────────────────────────────────────────────────── */
+button {
+  font-family: var(--font-primary);
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: all var(--transition-normal);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+input,
+select,
+textarea {
+  font-family: var(--font-primary);
+  font-size: 0.95rem;
+  background-color: var(--color-surface-2);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-4);
+  width: 100%;
+  transition: border-color var(--transition-fast),
+              box-shadow var(--transition-fast);
+  appearance: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.15);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-text-muted);
+}
+
+label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: var(--space-2);
+  letter-spacing: 0.02em;
+}
+
+/* ── Utility classes ────────────────────────────────────────────────────────── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ── Scrollbar styling ──────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* ── Selection ──────────────────────────────────────────────────────────────── */
+::selection {
+  background-color: rgba(201, 162, 39, 0.3);
+  color: var(--color-text);
+}
+
+/* ── Responsive breakpoints reference (used in component CSS Modules)
+     640px  → sm (mobile landscape)
+     768px  → md (tablet)
+     1024px → lg (desktop)
+   ──────────────────────────────────────────────────────────────────────────── */
