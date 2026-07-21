@@ -76,6 +76,16 @@ app.get('/health', (_req, res) => {
   res.json({ status: 'ok', env: process.env.NODE_ENV });
 });
 
+// —— Serve React frontend ——
+const path = require('path');
+app.use(express.static(path.join(__dirname, '../client/dist')));
+
+app.get('*', (req, res, next) => {
+  // Let unmatched /api routes still hit the 404 JSON handler
+  if (req.path.startsWith('/api')) return next();
+  res.sendFile(path.join(__dirname, '../client/dist/index.html'));
+});
+
 // ─── 404 handler ─────────────────────────────────────────────────────────────
 app.use((_req, res) => {
   res.status(404).json({ success: false, error: 'Not found' });
