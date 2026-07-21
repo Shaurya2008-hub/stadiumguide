@@ -326,7 +326,7 @@ RULES:
 
 REQUIRED JSON SCHEMA:
 {
-  "recommendedGate": "string",
+  "recommendedGate": "string — exact gate ID only (e.g. 'A' — do NOT add the word 'Gate' or translate it)",
   "route": ["string"],
   "estimatedMinutes": number,
   "accessibilityNotes": "string",

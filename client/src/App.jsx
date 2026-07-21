@@ -103,6 +103,11 @@ export default function App() {
           signal: controller.signal,
         });
         clearTimeout(timeoutId);
+        
+        if (res.status === 429) {
+          throw new Error("You've reached the request limit — please wait a few minutes and try again.");
+        }
+        
         const data = await res.json();
         if (!res.ok || !data.success) {
           throw new Error(data.error || `Server error ${res.status}`);
@@ -110,7 +115,10 @@ export default function App() {
         setRoutePlan(data.routePlan);
       } catch (err) {
         clearTimeout(timeoutId);
-        setError('Unable to generate route. Please try again.');
+        const msg = err.message.includes('request limit')
+          ? err.message
+          : 'Unable to generate route. Please try again.';
+        setError(msg);
       } finally {
         setLoading(false);
       }
@@ -136,6 +144,9 @@ export default function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
       });
+      if (res.status === 429) {
+        throw new Error("You've reached the request limit — please wait a few minutes and try again.");
+      }
       const data = await res.json();
       if (!res.ok || !data.success) {
         throw new Error(data.error || `Server error ${res.status}`);
