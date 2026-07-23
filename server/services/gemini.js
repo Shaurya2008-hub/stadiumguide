@@ -88,6 +88,14 @@ function withTimeout(promise, ms) {
  * @param {object|null} crowdData - parsed crowd override data (optional)
  * @returns {string} system prompt
  */
+const LANGUAGE_NAMES = {
+  en: 'English',
+  hi: 'Hindi',
+  es: 'Spanish',
+  fr: 'French',
+  ar: 'Arabic',
+};
+
 function buildSystemPrompt(stadiumData, fanContext, crowdData) {
   const accessibilityStr = fanContext.accessibility?.length
     ? fanContext.accessibility.join(', ')
@@ -127,7 +135,7 @@ FAN CONTEXT:
 - Minutes to kickoff: ${fanContext.minutesToKickoff}
 - Additional info: ${fanContext.freeText || 'none'}
 
-RESPONSE LANGUAGE: ${fanContext.language} (respond entirely in this language)
+RESPONSE LANGUAGE: ${LANGUAGE_NAMES[fanContext.language] || fanContext.language} (respond entirely in this language, using native script where applicable)
 
 IMPORTANT RULES:
 1. If the fan's gate has no ramp or elevator and they need wheelchair/reduced-mobility access, redirect them to the nearest accessible gate.
