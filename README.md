@@ -81,14 +81,6 @@ gcloud run deploy stadiumguide \
 
 ---
 
-## 👨‍💻 Author
-
-**Shaurya Singh** — Second-year B.Tech CSE (AI & ML)
-
-🐙 GitHub: [Shaurya2008-hub](https://github.com/Shaurya2008-hub)
-
----
-
 ## 📄 License
 
 MIT License — feel free to use, fork, and build upon this project.
